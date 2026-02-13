@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Love Hiba</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Quicksand:wght@400;700&display=swap');
+
+        body {
+            font-family: 'Quicksand', sans-serif;
+            background: #fff5f7;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        .card {
+            background: white;
+            width: 90%;
+            max-width: 500px;
+            padding: 50px 30px;
+            border-radius: 50px;
+            box-shadow: 0 25px 50px rgba(255, 105, 180, 0.15);
+            text-align: center;
+            position: relative;
+            border: 8px solid #ffeaef;
+            animation: fadeIn 0.5s ease-in-out;
+        }
+
+        /* تصميم الدب العصري */
+        .bear {
+            width: 140px; height: 140px; margin: 0 auto 20px;
+            position: relative; background: #bb9457; border-radius: 50% 50% 45% 45%;
+        }
+        .bear::before, .bear::after { 
+            content: ''; position: absolute; width: 45px; height: 45px;
+            background: #bb9457; border-radius: 50%; top: -10px; z-index: -1;
+        }
+        .bear::before { left: -5px; } .bear::after { right: -5px; }
+        .eye { width: 12px; height: 12px; background: #333; border-radius: 50%; position: absolute; top: 55px; }
+        .eye.left { left: 40px; } .eye.right { right: 40px; }
+        .blush { width: 20px; height: 12px; background: #ffb3c1; border-radius: 50%; position: absolute; top: 75px; opacity: 0.6; }
+        .blush.left { left: 25px; } .blush.right { right: 25px; }
+        .snout { width: 45px; height: 35px; background: #ffe5d9; border-radius: 50%; position: absolute; bottom: 30px; left: 50%; transform: translateX(-50%); }
+        .nose { width: 12px; height: 8px; background: #432818; border-radius: 50%; margin: 8px auto 0; }
+
+        .heart-icon { font-size: 80px; color: #ff4d6d; margin-bottom: 20px; animation: beat 1s infinite; }
+        @keyframes beat { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.1); } }
+
+        h3 { color: #ff4d6d; text-transform: uppercase; letter-spacing: 2px; margin-top: 0; }
+        h1 { color: #594157; font-size: 1.6rem; margin-bottom: 30px; }
+
+        .btn-group { display: flex; justify-content: center; gap: 15px; }
+        button {
+            padding: 15px 35px; border-radius: 30px; border: none;
+            font-weight: 700; cursor: pointer; transition: 0.3s; font-family: 'Quicksand', sans-serif;
+        }
+        .yes { background: #ff4d6d; color: white; box-shadow: 0 8px 15px rgba(255, 77, 109, 0.3); }
+        .yes:hover { transform: translateY(-3px); background: #ff758f; }
+        .no { background: #f0f0f0; color: #888; }
+
+        .gift-container { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 20px; }
+        .gift-item { background: #fff; border: 2px solid #ffe5ec; padding: 10px; border-radius: 20px; cursor: pointer; transition: 0.3s; }
+        .gift-item:hover { border-color: #ff4d6d; background: #fff0f3; }
+
+        .back-btn { position: absolute; top: 20px; left: 25px; color: #ff4d6d; font-weight: bold; cursor: pointer; font-size: 0.8rem; }
+        .hidden { display: none; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+    </style>
+</head>
+<body>
+
+    <div class="card" id="page0">
+        <h3>Hiba</h3>
+        <div class="heart-icon">❤️</div>
+        <h1>Do you love me?</h1>
+        <div class="btn-group">
+            <button class="yes" onclick="showPage(1)">YES</button>
+            <button class="no" onclick="alert('You will be my eternal love ❤️')">NO</button>
+        </div>
+    </div>
+
+    <div class="card hidden" id="page1">
+        <div class="back-btn" onclick="showPage(0)">← BACK</div>
+        <h3>I Love You Hiba</h3>
+        <div class="bear">
+            <div class="eye left"></div><div class="eye right"></div>
+            <div class="blush left"></div><div class="blush right"></div>
+            <div class="snout"><div class="nose"></div></div>
+        </div>
+        <h1>Will you be my Valentine?</h1>
+        <div class="btn-group">
+            <button class="yes" onclick="showPage(2)">YES</button>
+            <button class="no" onclick="alert('You will be my eternal love ❤️')">NO</button>
+        </div>
+    </div>
+
+    <div class="card hidden" id="page2">
+        <div class="back-btn" onclick="showPage(1)">← BACK</div>
+        <h1>Pick a gift, my princess 💓</h1>
+        <div class="gift-container">
+            <div class="gift-item" onclick="openGift('💍', 'A Beautiful Ring')">
+                <span style="font-size: 30px;">🎁</span><p style="font-size: 10px;">GIFT 1</p>
+            </div>
+            <div class="gift-item" onclick="openGift('🌹', 'A Lovely Flower')">
+                <span style="font-size: 30px;">🎁</span><p style="font-size: 10px;">GIFT 2</p>
+            </div>
+            <div class="gift-item" onclick="openGift('💌', 'A Sweet Love Letter')">
+                <span style="font-size: 30px;">🎁</span><p style="font-size: 10px;">GIFT 3</p>
+            </div>
+        </div>
+        <div id="result" class="hidden" style="margin-top: 20px; padding: 15px; background: #fff0f3; border-radius: 20px; color: #ff4d6d; font-weight: bold;"></div>
+    </div>
+
+    <script>
+        function showPage(index) {
+            document.getElementById('page0').classList.add('hidden');
+            document.getElementById('page1').classList.add('hidden');
+            document.getElementById('page2').classList.add('hidden');
+            document.getElementById('page' + index).classList.remove('hidden');
+        }
+
+        function openGift(emoji, text) {
+            const res = document.getElementById('result');
+            res.classList.remove('hidden');
+            res.innerHTML = `<span style="font-size: 40px;">${emoji}</span><br>${text}<br><span style="font-size: 12px; color: #666;">Only for Hiba</span>`;
+        }
+    </script>
+</body>
+</html>
